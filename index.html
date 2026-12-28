@@ -29,6 +29,7 @@
       background: rgba(252, 245, 232, 0.96);
       border: 2px dashed #9b6b43; border-radius: 26px; padding: 24px;
       box-shadow: 0 24px 55px rgba(48, 28, 16, 0.25);
+      margin: auto;
     }
     .lookup-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 14px 0; }
     input, button {
@@ -60,22 +61,24 @@
       width: 100%; height: 100%; object-fit: fill; display: block;
     }
     .ticket-overlay-name {
-      position: absolute; left: 26.2%; top: 50.6%;
-      font-family: system-ui, sans-serif; font-weight: 900; font-size: clamp(10px, 1.55vw, 17px);
-      color: #2c1a10; background: rgba(255, 250, 242, 0.94);
-      padding: 1px 6px; border-radius: 5px; letter-spacing: 0.3px;
-      line-height: 1.1; transform: translateY(-50%); cursor: grab;
-    }
-    .ticket-overlay-name {
       position: absolute; left: 19.5%; top: 40.5%;
-      font-family: system-ui, sans-serif; font-weight: 900; font-size: clamp(10px, 1.45vw, 16px);
+      font-family: system-ui, sans-serif; font-weight: 900; font-size: clamp(9px, 1.5vw, 16px);
       color: #2c1a10; background: rgba(255, 250, 242, 0.92);
       padding: 1px 6px; border-radius: 5px; letter-spacing: 0.25px;
       line-height: 1.1; transform: translateY(-50%); cursor: grab;
+      white-space: nowrap;
+    }
+    .ticket-overlay-seat {
+      position: absolute; left: 48.8%; top: 71.8%;
+      font-family: monospace; font-weight: 900; font-size: clamp(8px, 1.4vw, 15px);
+      color: #2c1a10; background: rgba(255, 250, 242, 0.92);
+      padding: 1px 6px; border-radius: 5px;
+      line-height: 1.1; transform: translateY(-50%); cursor: grab;
+      white-space: nowrap;
     }
     .ticket-overlay-cabin {
       position: absolute; right: 2.8%; top: 4.5%;
-      font-family: monospace; font-weight: 900; font-size: clamp(9px, 1.35vw, 13px);
+      font-family: monospace; font-weight: 900; font-size: clamp(8px, 1.35vw, 13px);
       padding: 4px 10px; border-radius: 999px;
       background: rgba(123, 75, 42, 0.92); color: #fff7eb;
     }
@@ -105,7 +108,7 @@
 
     /* Daylight map world */
     .world {
-      position: relative; width: 100vw; height: 100vh; overflow: hidden;
+      position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden;
       background: #f4e6d0;
     }
     .map-bg {
@@ -146,7 +149,8 @@
     }
     .hud-bottom {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 65;
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      display: flex; gap: 8px; flex-wrap: nowrap; justify-content: center;
+      width: max-content; max-width: 94vw;
       background: rgba(43, 29, 20, 0.55); padding: 8px 12px; border-radius: 20px; backdrop-filter: blur(8px);
     }
 
@@ -159,6 +163,7 @@
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 7px 16px rgba(40, 22, 10, 0.28); cursor: pointer; z-index: 20;
       transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+      padding: 0;
     }
     .stop-pin.visited { background: #d4a373; border-color: #fff7ea; color: #2b190e; }
     .stop-pin.active {
@@ -182,6 +187,7 @@
       border-radius: 999px; padding: 5px 15px; font-family: monospace; font-weight: 900; font-size: 13px;
       box-shadow: 0 10px 22px rgba(34, 19, 10, 0.25); opacity: 0; pointer-events: none;
       transition: opacity 0.5s ease, transform 0.55s ease;
+      white-space: nowrap;
     }
     .year-tag.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
@@ -221,9 +227,10 @@
       width: min(560px, 94vw);
       background: #fffaf2; border: 2px solid #9b6b43; border-radius: 22px; padding: 16px;
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45); text-align: center;
+      max-height: 82dvh; overflow-y: auto;
     }
     .focus-photo {
-      min-height: 290px; max-height: 370px; border-radius: 15px; border: 2px dashed #b98b5f;
+      min-height: 240px; max-height: 370px; border-radius: 15px; border: 2px dashed #b98b5f;
       background: repeating-linear-gradient(-45deg, #fffdf9, #fffdf9 10px, #f2e4cf 10px, #f2e4cf 20px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #5b361e; gap: 6px; overflow: hidden; position: relative;
@@ -235,15 +242,58 @@
     .focus-meta { margin-top: 12px; text-align: left; background: #f6ead7; border-radius: 14px; padding: 12px 14px; }
     .focus-meta strong { display: block; font-size: 16px; color: #3d2414; margin-bottom: 4px; }
     .focus-meta p { margin: 0; font-size: 13px; color: #6e4a32; line-height: 1.6; }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 768px) {
+      .gate-wrap { padding: 10px; align-items: flex-start; }
+      .gate-card { padding: 16px; border-radius: 20px; }
+      .gate-card h2 { font-size: 18px; }
+      .lookup-row { grid-template-columns: 1fr; }
+      input, button { padding: 10px 12px; font-size: 13px; }
+      .gate-actions { flex-direction: column; align-items: stretch; }
+      .gate-actions-left { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .gate-actions-left #tuneBtn { grid-column: span 2; }
+      .ticket-overlay-name { font-size: clamp(7px, 2.3vw, 11px); padding: 1px 4px; }
+      .ticket-overlay-seat { font-size: clamp(7px, 2.1vw, 10px); padding: 1px 4px; }
+      .ticket-overlay-cabin { font-size: clamp(6.5px, 1.9vw, 9.5px); padding: 2px 7px; }
+
+      .hud-top { top: 10px; left: 10px; right: 10px; gap: 6px; }
+      .hud-top button { padding: 7px 11px; font-size: 12px; }
+      .pill { padding: 6px 11px; font-size: 10.5px; order: 3; width: 100%; text-align: center; }
+
+      .hud-bottom { bottom: 10px; padding: 6px 8px; gap: 6px; }
+      .hud-bottom button { padding: 8px 11px; font-size: 12px; }
+
+      .welcome-banner { top: 96px; flex-direction: column; text-align: center; padding: 12px 14px; gap: 8px; }
+      .welcome-title { font-size: 16px; }
+      .welcome-sub { font-size: 11.5px; }
+
+      .stop-pin { width: 28px; height: 28px; font-size: 11px; border-width: 2px; }
+      .brown-plane { width: 62px; }
+      .year-tag { font-size: 11px; padding: 3px 10px; }
+
+      .arc-card { width: 70px; padding: 3px 3px 4px; border-radius: 10px; border-width: 1.5px; }
+      .arc-card.video-card { width: 175px; }
+      .arc-yr { font-size: 7.5px; padding: 1px 4px; margin-bottom: 2px; }
+      .arc-thumb { height: 50px; border-radius: 6px; }
+      .arc-card.video-card .arc-thumb { height: 110px; }
+
+      .focus-view { padding: 88px 12px 76px; }
+      .focus-card { padding: 12px; border-radius: 18px; }
+      .focus-photo { min-height: 190px; max-height: 260px; }
+      .focus-photo img, .focus-photo video { max-height: 256px; }
+      .focus-meta strong { font-size: 14px; }
+      .focus-meta p { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
   <!-- Boarding Gate -->
   <section id="gateView" class="gate-wrap">
     <div class="gate-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h2 style="margin:0;">VDAY1230 • Air Mail Gate</h2>
-        <span style="font-family:monospace; background:#ead6b9; color:#4e2e19; padding:5px 12px; border-radius:999px; font-weight:800;">7 STOPS</span>
+        <span style="font-family:monospace; background:#ead6b9; color:#4e2e19; padding:5px 12px; border-radius:999px; font-weight:800; font-size:12px; white-space:nowrap;">7 STOPS</span>
       </div>
       <p style="color:#6e4a32; font-size:14px;">Enter your name or email to pull your ticket, scan it, save it, and start the journey.</p>
 
@@ -270,7 +320,7 @@
           <button id="nudgeDown" class="btn-outline" type="button">↓</button>
           <button id="switchTarget" class="btn-brown" type="button">Target: Name</button>
         </div>
-        <span id="coordsReadout" style="font-family:monospace;">Name (26.2%, 50.6%)</span>
+        <span id="coordsReadout" style="font-family:monospace;">Name (19.5%, 40.5%)</span>
       </div>
 
       <div class="gate-meta">
@@ -363,7 +413,7 @@
     const MAP_IMAGE = 'map-vday.jpg';
     const FINAL_VIDEO = 'photos/s7-video.mp4';
 
-   const POS = {
+    const POS = {
       name: { x: 19.5, y: 40.5 },
       seat: { x: 48.8, y: 71.8 }
     };
@@ -431,6 +481,7 @@
     const soundBar = document.getElementById('soundBar');
     const audioStatus = document.getElementById('audioStatus');
     const unmuteBtn = document.getElementById('unmuteBtn');
+    const autoBtn = document.getElementById('autoBtn');
 
     mapBg.src = MAP_IMAGE;
 
@@ -445,7 +496,6 @@
     }
     applyPositions();
 
-    // Drag overlays inside ticketStage when adjusting
     [overlayName, overlaySeat].forEach(el => {
       el.addEventListener('pointerdown', (e) => {
         if (document.getElementById('tuneBar').classList.contains('hidden')) return;
@@ -479,7 +529,6 @@
     document.getElementById('nudgeUp').onclick = () => { POS[tuneTarget].y = +(POS[tuneTarget].y - 0.8).toFixed(1); applyPositions(); };
     document.getElementById('nudgeDown').onclick = () => { POS[tuneTarget].y = +(POS[tuneTarget].y + 0.8).toFixed(1); applyPositions(); };
 
-    // Fallback for ticket.jpg (.jpg.jpeg / .jpeg / .jpg / .png)
     (() => {
       const ticketCandidates = ['ticket.jpg', 'ticket.jpg.jpeg', 'ticket.jpeg', 'ticket.png'];
       let ti = 0;
@@ -563,7 +612,6 @@
       }, 1350);
     };
 
-    // Export ticket.jpg + passenger overlays as a downloadable PNG using live POS
     saveTicketBtn.onclick = () => {
       if (!traveler.name) return;
       const msg = document.getElementById('gateMsg');
@@ -664,6 +712,30 @@
     function getArcCoords(cx, cy, count) {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const isMobile = vw <= 768;
+
+      if (isMobile) {
+        // On mobile: spread cards cleanly in a neat arc/grid centered in the lower/middle area
+        const padX = 48;
+        const maxPerRow = Math.min(count, 4);
+        const rows = Math.ceil(count / maxPerRow);
+        const usableW = vw - padX * 2;
+        const cardGapX = maxPerRow > 1 ? usableW / (maxPerRow - 1) : 0;
+        const baseY = cy < vh * 0.45 ? vh * 0.60 : vh * 0.34;
+        const rowGap = 76;
+
+        return Array.from({ length: count }, (_, i) => {
+          const rIdx = Math.floor(i / maxPerRow);
+          const cIdx = i % maxPerRow;
+          const itemsInThisRow = rIdx === rows - 1 ? count - rIdx * maxPerRow : maxPerRow;
+          const startX = itemsInThisRow === 1 ? vw / 2 : (vw - (itemsInThisRow - 1) * cardGapX) / 2;
+          return {
+            x: startX + cIdx * cardGapX,
+            y: Math.max(125, Math.min(vh - 110, baseY + (rIdx - (rows - 1) / 2) * rowGap))
+          };
+        });
+      }
+
       const spreadBonus = Math.max(0, count - 5) * 20;
       const r = Math.min(315, Math.max(175, vw * 0.18 + spreadBonus));
 
@@ -711,161 +783,131 @@
       const focusPhoto = document.getElementById('focusPhoto');
       if (info.type === 'video') {
         soundBar.classList.remove('hidden');
-        focusPhoto.innerHTML = `
-          <video id="focusVideoEl" src="${info.src}" controls autoplay playsinline preload="auto"
-                 onerror="this.replaceWith(Object.assign(document.createElement('div'), {innerHTML:'<div style=font-size:38px>🎬</div><strong>Add video at photos/s7-video.mp4</strong>'}));"></video>
-        `;
-        const v = document.getElementById('focusVideoEl');
-        if (v) playFocusVideo(v);
+        focusPhoto.innerHTML = `<video id="focusVid" src="${info.src}" playsinline controls></video>`;
+        const vid = document.getElementById('focusVid');
+        playFocusVideo(vid);
       } else {
         soundBar.classList.add('hidden');
-        if (info.candidates && info.candidates.length) {
-          attachSmartImage(
-            focusPhoto,
-            info.candidates,
-            info.title,
-            `<div style="font-size:38px;">📷</div><strong>${info.label}</strong>`
-          );
-        } else {
-          focusPhoto.innerHTML = `<div style="font-size:38px;">✉️</div><strong>${info.label}</strong>`;
-        }
+        attachSmartImage(
+          focusPhoto,
+          info.candidates,
+          info.title,
+          `<div style="font-size:38px;">📷</div><strong>${info.label}</strong>`
+        );
       }
 
       document.getElementById('focusTitle').textContent = info.title;
-      document.getElementById('focusDesc').textContent =
-        `${info.desc} — Passenger: ${traveler.name} • ${traveler.cabin} • Seat ${traveler.seat} • ${traveler.flight}`;
+      document.getElementById('focusDesc').textContent = info.desc;
       focusView.classList.remove('hidden');
     }
 
-    function runStop(targetIdx) {
+    function renderArc(stop) {
+      arcLayer.innerHTML = '';
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cx = (stop.x / 100) * vw;
+      const cy = (stop.y / 100) * vh;
+
+      yearTag.textContent = stop.year;
+      yearTag.style.left = `${Math.max(70, Math.min(vw - 70, cx))}px`;
+      yearTag.style.top = `${Math.max(115, cy - (vw <= 768 ? 34 : 44))}px`;
+      yearTag.classList.add('show');
+
+      const coords = getArcCoords(cx, cy, stop.photos.length);
+      stop.photos.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = `arc-card${p.type === 'video' ? ' video-card' : ''}`;
+        card.style.left = `${coords[i].x}px`;
+        card.style.top = `${coords[i].y}px`;
+
+        const yr = document.createElement('div');
+        yr.className = 'arc-yr';
+        yr.textContent = p.label;
+
+        const thumb = document.createElement('div');
+        thumb.className = 'arc-thumb';
+        if (p.type === 'video') {
+          thumb.innerHTML = `<video src="${p.src}" muted playsinline></video>`;
+        } else {
+          attachSmartImage(thumb, p.candidates, p.label, '<span>📷</span>');
+        }
+
+        card.appendChild(yr);
+        card.appendChild(thumb);
+        card.onclick = () => openSingleItem(p);
+        arcLayer.appendChild(card);
+
+        const t = setTimeout(() => card.classList.add('show'), 80 + i * 90);
+        timers.push(t);
+      });
+    }
+
+    function runStop(newIdx) {
       clearTimers();
       focusView.classList.add('hidden');
-      soundBar.classList.add('hidden');
-      idx = targetIdx;
-      const s = STOPS[idx];
-      const prev = STOPS[Math.max(0, idx - 1)];
+      const vid = document.getElementById('focusVid');
+      if (vid) vid.pause();
 
-      document.getElementById('hudPill').textContent = `DAYLIGHT • STOP ${idx + 1}/7 • ${s.place}`;
+      idx = (newIdx + STOPS.length) % STOPS.length;
+      const stop = STOPS[idx];
 
-      [...pinsLayer.children].forEach((pin, i) => {
+      document.getElementById('hudPill').textContent = `DAYLIGHT • STOP ${idx + 1} / ${STOPS.length} • ${stop.place}`;
+
+      const pins = pinsLayer.querySelectorAll('.stop-pin');
+      pins.forEach((pin, i) => {
         pin.classList.toggle('active', i === idx);
         pin.classList.toggle('visited', i < idx);
       });
 
-      yearTag.classList.remove('show');
       arcLayer.innerHTML = '';
+      yearTag.classList.remove('show');
 
-      const deg = Math.atan2(s.y - prev.y, s.x - prev.x) * (180 / Math.PI);
-      brownPlane.style.left = `${s.x}%`;
-      brownPlane.style.top = `${s.y}%`;
-      brownPlane.style.transform = `translate(-50%, -50%) rotate(${idx === 0 ? 18 : deg}deg)`;
+      brownPlane.style.left = `${stop.x}%`;
+      brownPlane.style.top = `${stop.y}%`;
 
       timers.push(setTimeout(() => {
-        const cx = (s.x / 100) * window.innerWidth;
-        const cy = (s.y / 100) * window.innerHeight;
-        yearTag.textContent = s.year;
-        yearTag.style.left = `${cx}px`;
-        yearTag.style.top = `${Math.max(84, cy - 52)}px`;
-        yearTag.classList.add('show');
-
-        const list = s.photos && s.photos.length ? s.photos : [];
-        const coords = getArcCoords(cx, cy, Math.max(1, list.length));
-
-        list.forEach((info, k) => {
-          const pt = coords[k];
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = `arc-card ${info.type === 'video' ? 'video-card' : ''}`;
-          card.style.left = `${pt.x}px`;
-          card.style.top = `${pt.y}px`;
-
-          if (info.type === 'video') {
-            card.innerHTML = `
-              <div class="arc-yr">${info.label}</div>
-              <div class="arc-thumb">
-                <video src="${info.src}" autoplay muted loop playsinline preload="auto"></video>
-              </div>
-            `;
-            card.onclick = () => openSingleItem(info);
-            arcLayer.appendChild(card);
-            timers.push(setTimeout(() => {
-              card.classList.add('show');
-              openSingleItem(info);
-            }, 900));
-            return;
-          }
-
-          card.innerHTML = `
-            <div class="arc-yr">${info.label}</div>
-            <div class="arc-thumb" id="thumb-${idx}-${k}"><span>✉️</span></div>
-          `;
-          card.onclick = () => openSingleItem(info);
-          arcLayer.appendChild(card);
-
-          const thumbEl = card.querySelector(`#thumb-${idx}-${k}`);
-          attachSmartImage(thumbEl, info.candidates, info.title, '<span>✉️</span>');
-
-          timers.push(setTimeout(() => card.classList.add('show'), k * Math.min(220, 1100 / list.length)));
-        });
+        renderArc(stop);
+        if (autoPlay && idx < STOPS.length - 1) {
+          timers.push(setTimeout(() => runStop(idx + 1), HOLD_MS));
+        }
       }, TRAVEL_MS));
-
-      if (autoPlay && idx < STOPS.length - 1) {
-        timers.push(setTimeout(() => runStop(idx + 1), TRAVEL_MS + HOLD_MS));
-      }
     }
 
+    document.getElementById('backArcBtn').onclick = () => {
+      const vid = document.getElementById('focusVid');
+      if (vid) vid.pause();
+      focusView.classList.add('hidden');
+      renderArc(STOPS[idx]);
+    };
+    document.getElementById('focusNextBtn').onclick = () => runStop(idx + 1);
+    document.getElementById('prevBtn').onclick = () => runStop(idx - 1);
+    document.getElementById('nextBtn').onclick = () => runStop(idx + 1);
+    document.getElementById('replayBtn').onclick = () => runStop(idx);
+    document.getElementById('welcomeCloseBtn').onclick = () => welcomeBanner.classList.remove('show');
+
+    autoBtn.onclick = () => {
+      autoPlay = !autoPlay;
+      autoBtn.textContent = autoPlay ? 'Pause Auto' : 'Play Auto';
+      if (autoPlay && focusView.classList.contains('hidden')) {
+        timers.push(setTimeout(() => runStop(idx + 1), HOLD_MS));
+      } else {
+        clearTimers();
+      }
+    };
+
     document.getElementById('startBtn').onclick = () => {
-      if (!ticketScanned) return;
-      buildPins();
-      autoPlay = true;
-      document.getElementById('autoBtn').textContent = 'Pause Auto';
       gateView.classList.add('hidden');
       world.classList.remove('hidden');
+      buildPins();
       showWelcomeBanner();
       runStop(0);
     };
 
-    document.getElementById('welcomeCloseBtn').onclick = () => {
-      clearTimeout(welcomeTimer);
-      welcomeBanner.classList.remove('show');
-    };
-
     document.getElementById('backGateBtn').onclick = () => {
       clearTimers();
-      clearTimeout(welcomeTimer);
-      welcomeBanner.classList.remove('show');
-      focusView.classList.add('hidden');
-      arcLayer.innerHTML = '';
-      yearTag.classList.remove('show');
       world.classList.add('hidden');
       gateView.classList.remove('hidden');
     };
-
-    document.getElementById('backArcBtn').onclick = () => {
-      focusView.classList.add('hidden');
-      runStop(idx);
-    };
-
-    document.getElementById('focusNextBtn').onclick = () => {
-      focusView.classList.add('hidden');
-      if (idx < STOPS.length - 1) runStop(idx + 1);
-    };
-
-    document.getElementById('replayBtn').onclick = () => runStop(idx);
-    document.getElementById('prevBtn').onclick = () => { if (idx > 0) runStop(idx - 1); };
-    document.getElementById('nextBtn').onclick = () => { if (idx < STOPS.length - 1) runStop(idx + 1); };
-
-    document.getElementById('autoBtn').onclick = (e) => {
-      autoPlay = !autoPlay;
-      e.target.textContent = autoPlay ? 'Pause Auto' : 'Resume Auto';
-      runStop(idx);
-    };
-
-    window.addEventListener('resize', () => {
-      if (!world.classList.contains('hidden') && focusView.classList.contains('hidden')) {
-        runStop(idx);
-      }
-    });
   </script>
 </body>
 </html>
