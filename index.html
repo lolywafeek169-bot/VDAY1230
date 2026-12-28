@@ -44,11 +44,11 @@
     .btn-tan { background: #d4a373; color: #2a190e; }
     .btn-outline { background: #fffaf2; color: #5b361e; border: 1.5px solid #9b6b43; }
     .btn-hud {
-      background: rgba(61, 40, 27, 0.82); color: #fff5e6;
+      background: rgba(61, 40, 27, 0.85); color: #fff5e6;
       border: 1px solid rgba(235, 206, 173, 0.55); backdrop-filter: blur(8px);
     }
 
-    /* Real ticket image stage + exact aspect ratio */
+    /* Ticket stage */
     .ticket-stage {
       position: relative; margin: 14px 0; border-radius: 18px; overflow: hidden;
       border: 2px solid #9b6b43; background: #fffaf2;
@@ -57,24 +57,20 @@
       width: 100%;
       user-select: none;
     }
-    .ticket-img {
-      width: 100%; height: 100%; object-fit: fill; display: block;
-    }
+    .ticket-img { width: 100%; height: 100%; object-fit: fill; display: block; }
     .ticket-overlay-name {
       position: absolute; left: 19.5%; top: 40.5%;
       font-family: system-ui, sans-serif; font-weight: 900; font-size: clamp(9px, 1.5vw, 16px);
       color: #2c1a10; background: rgba(255, 250, 242, 0.92);
       padding: 1px 6px; border-radius: 5px; letter-spacing: 0.25px;
-      line-height: 1.1; transform: translateY(-50%); cursor: grab;
-      white-space: nowrap;
+      line-height: 1.1; transform: translateY(-50%); cursor: grab; white-space: nowrap;
     }
     .ticket-overlay-seat {
       position: absolute; left: 48.8%; top: 71.8%;
       font-family: monospace; font-weight: 900; font-size: clamp(8px, 1.4vw, 15px);
       color: #2c1a10; background: rgba(255, 250, 242, 0.92);
       padding: 1px 6px; border-radius: 5px;
-      line-height: 1.1; transform: translateY(-50%); cursor: grab;
-      white-space: nowrap;
+      line-height: 1.1; transform: translateY(-50%); cursor: grab; white-space: nowrap;
     }
     .ticket-overlay-cabin {
       position: absolute; right: 2.8%; top: 4.5%;
@@ -106,10 +102,22 @@
     }
     .gate-actions-left { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    /* Daylight map world */
+    /* World */
     .world {
       position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden;
       background: #f4e6d0;
+      --pan-x: 0%;
+      --pan-y: 0%;
+      --zoom: 1;
+    }
+    .map-stage {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+    }
+    .map-camera {
+      position: absolute; inset: 0;
+      transform: translate3d(var(--pan-x), var(--pan-y), 0) scale(var(--zoom));
+      transform-origin: center center;
+      transition: transform 1.2s cubic-bezier(0.22, 0.85, 0.3, 1);
     }
     .map-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -121,7 +129,7 @@
       background: radial-gradient(circle at 50% 45%, rgba(255, 250, 240, 0.08), rgba(168, 126, 86, 0.14));
     }
 
-    /* Welcome banner right after boarding */
+    /* Welcome banner */
     .welcome-banner {
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-14px);
       z-index: 70; width: min(620px, 92vw);
@@ -144,17 +152,17 @@
     }
     .pill {
       padding: 9px 16px; border-radius: 999px; font-family: monospace; font-weight: 800; font-size: 13px;
-      background: rgba(54, 34, 21, 0.86); color: #fff5e6; border: 1px solid rgba(235, 206, 173, 0.55);
+      background: rgba(54, 34, 21, 0.88); color: #fff5e6; border: 1px solid rgba(235, 206, 173, 0.55);
       backdrop-filter: blur(8px);
     }
     .hud-bottom {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 65;
       display: flex; gap: 8px; flex-wrap: nowrap; justify-content: center;
       width: max-content; max-width: 94vw;
-      background: rgba(43, 29, 20, 0.55); padding: 8px 12px; border-radius: 20px; backdrop-filter: blur(8px);
+      background: rgba(43, 29, 20, 0.72); padding: 8px 12px; border-radius: 20px; backdrop-filter: blur(8px);
     }
 
-    /* 7 station pins */
+    /* Pins & Plane */
     .stop-pin {
       position: absolute; transform: translate(-50%, -50%);
       width: 36px; height: 36px; border-radius: 999px;
@@ -171,27 +179,23 @@
       transform: translate(-50%, -50%) scale(1.26);
       box-shadow: 0 0 0 9px rgba(123, 75, 42, 0.28);
     }
-
-    /* Brown aircraft */
     .brown-plane {
       position: absolute; width: 108px; transform: translate(-50%, -50%);
       z-index: 32; pointer-events: none;
-      transition: left 2.6s cubic-bezier(0.25, 0.85, 0.3, 1), top 2.6s cubic-bezier(0.25, 0.85, 0.3, 1), transform 1.2s ease;
+      transition: left 2.6s cubic-bezier(0.25, 0.85, 0.3, 1), top 2.6s cubic-bezier(0.25, 0.85, 0.3, 1);
       filter: drop-shadow(0 10px 16px rgba(34, 19, 10, 0.38));
     }
 
-    /* Year badge above active pin */
+    /* Desktop Arc Cards */
     .year-tag {
       position: fixed; z-index: 42; transform: translate(-50%, -50%) scale(0.8);
       background: #fff7ea; color: #5b361e; border: 2px solid #8c5834;
       border-radius: 999px; padding: 5px 15px; font-family: monospace; font-weight: 900; font-size: 13px;
       box-shadow: 0 10px 22px rgba(34, 19, 10, 0.25); opacity: 0; pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.55s ease;
-      white-space: nowrap;
+      transition: opacity 0.5s ease, transform 0.55s ease; white-space: nowrap;
     }
     .year-tag.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-    /* Semicircle arc items */
     .arc-card {
       position: fixed; z-index: 38; width: 106px;
       background: #fffaf2; border: 2px solid #c99e72; border-radius: 14px; padding: 4px 4px 6px;
@@ -217,20 +221,23 @@
     .arc-card.video-card .arc-thumb { height: 155px; background: #1c120b; border-style: solid; }
     .arc-thumb img, .arc-thumb video { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; display: block; }
 
+    /* Mobile Dock (hidden on desktop) */
+    .mobile-dock { display: none; }
+
     /* Focus view */
     .focus-view {
-      position: fixed; inset: 0; z-index: 55;
+      position: fixed; inset: 0; z-index: 80;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 76px 20px 86px; background: rgba(28, 17, 10, 0.68); backdrop-filter: blur(8px);
+      padding: 20px; background: rgba(28, 17, 10, 0.78); backdrop-filter: blur(8px);
     }
     .focus-card {
       width: min(560px, 94vw);
       background: #fffaf2; border: 2px solid #9b6b43; border-radius: 22px; padding: 16px;
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45); text-align: center;
-      max-height: 82dvh; overflow-y: auto;
+      max-height: 86dvh; overflow-y: auto;
     }
     .focus-photo {
-      min-height: 240px; max-height: 370px; border-radius: 15px; border: 2px dashed #b98b5f;
+      min-height: 220px; max-height: 370px; border-radius: 15px; border: 2px dashed #b98b5f;
       background: repeating-linear-gradient(-45deg, #fffdf9, #fffdf9 10px, #f2e4cf 10px, #f2e4cf 20px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #5b361e; gap: 6px; overflow: hidden; position: relative;
@@ -243,47 +250,89 @@
     .focus-meta strong { display: block; font-size: 16px; color: #3d2414; margin-bottom: 4px; }
     .focus-meta p { margin: 0; font-size: 13px; color: #6e4a32; line-height: 1.6; }
 
-    /* Mobile responsive adjustments */
+    /* VERTICAL MOBILE SPLIT LAYOUT */
     @media (max-width: 768px) {
       .gate-wrap { padding: 10px; align-items: flex-start; }
       .gate-card { padding: 16px; border-radius: 20px; }
-      .gate-card h2 { font-size: 18px; }
       .lookup-row { grid-template-columns: 1fr; }
       input, button { padding: 10px 12px; font-size: 13px; }
       .gate-actions { flex-direction: column; align-items: stretch; }
       .gate-actions-left { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .gate-actions-left #tuneBtn { grid-column: span 2; }
-      .ticket-overlay-name { font-size: clamp(7px, 2.3vw, 11px); padding: 1px 4px; }
-      .ticket-overlay-seat { font-size: clamp(7px, 2.1vw, 10px); padding: 1px 4px; }
-      .ticket-overlay-cabin { font-size: clamp(6.5px, 1.9vw, 9.5px); padding: 2px 7px; }
 
-      .hud-top { top: 10px; left: 10px; right: 10px; gap: 6px; }
-      .hud-top button { padding: 7px 11px; font-size: 12px; }
-      .pill { padding: 6px 11px; font-size: 10.5px; order: 3; width: 100%; text-align: center; }
-
-      .hud-bottom { bottom: 10px; padding: 6px 8px; gap: 6px; }
-      .hud-bottom button { padding: 8px 11px; font-size: 12px; }
-
-      .welcome-banner { top: 96px; flex-direction: column; text-align: center; padding: 12px 14px; gap: 8px; }
-      .welcome-title { font-size: 16px; }
-      .welcome-sub { font-size: 11.5px; }
-
+      .world {
+        display: flex;
+        flex-direction: column;
+      }
+      .map-stage {
+        flex: 1 1 auto;
+        min-height: 46dvh;
+      }
       .stop-pin { width: 28px; height: 28px; font-size: 11px; border-width: 2px; }
       .brown-plane { width: 62px; }
-      .year-tag { font-size: 11px; padding: 3px 10px; }
 
-      .arc-card { width: 70px; padding: 3px 3px 4px; border-radius: 10px; border-width: 1.5px; }
-      .arc-card.video-card { width: 175px; }
-      .arc-yr { font-size: 7.5px; padding: 1px 4px; margin-bottom: 2px; }
-      .arc-thumb { height: 50px; border-radius: 6px; }
-      .arc-card.video-card .arc-thumb { height: 110px; }
+      /* Hide floating desktop arc on mobile */
+      #arcLayer, #yearTag { display: none !important; }
 
-      .focus-view { padding: 88px 12px 76px; }
-      .focus-card { padding: 12px; border-radius: 18px; }
-      .focus-photo { min-height: 190px; max-height: 260px; }
-      .focus-photo img, .focus-photo video { max-height: 256px; }
-      .focus-meta strong { font-size: 14px; }
-      .focus-meta p { font-size: 12px; }
+      .hud-top { top: 8px; left: 8px; right: 8px; gap: 6px; }
+      .hud-top button { padding: 6px 10px; font-size: 11.5px; }
+      .pill { padding: 5px 10px; font-size: 10px; order: 3; width: 100%; text-align: center; }
+
+      .welcome-banner { top: 86px; flex-direction: column; text-align: center; padding: 12px; }
+
+      /* Bottom vertical dock for station memories */
+      .mobile-dock {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #fcf5e8;
+        border-top: 2px solid #9b6b43;
+        padding: 10px 12px 66px;
+        z-index: 45;
+      }
+      .mobile-dock-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mobile-dock-title {
+        font-family: monospace;
+        font-weight: 900;
+        font-size: 13px;
+        color: #3d2414;
+      }
+      .mobile-dock-count {
+        font-family: monospace;
+        font-size: 11px;
+        background: #ead6b9;
+        color: #4e2e19;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-weight: 800;
+      }
+      .mobile-strip {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .m-card {
+        flex: 0 0 96px;
+        background: #fffaf2;
+        border: 1.5px solid #c99e72;
+        border-radius: 12px;
+        padding: 4px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .m-card.video-card { flex: 0 0 190px; }
+      .m-card .arc-thumb { height: 66px; }
+      .m-card.video-card .arc-thumb { height: 112px; }
+
+      .hud-bottom { bottom: 8px; padding: 6px 8px; gap: 6px; }
+      .hud-bottom button { padding: 8px 11px; font-size: 12px; }
     }
   </style>
 </head>
@@ -293,7 +342,7 @@
     <div class="gate-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h2 style="margin:0;">VDAY1230 • Air Mail Gate</h2>
-        <span style="font-family:monospace; background:#ead6b9; color:#4e2e19; padding:5px 12px; border-radius:999px; font-weight:800; font-size:12px; white-space:nowrap;">7 STOPS</span>
+        <span style="font-family:monospace; background:#ead6b9; color:#4e2e19; padding:5px 12px; border-radius:999px; font-weight:800; font-size:12px;">7 STOPS</span>
       </div>
       <p style="color:#6e4a32; font-size:14px;">Enter your name or email to pull your ticket, scan it, save it, and start the journey.</p>
 
@@ -302,7 +351,6 @@
         <button id="lookupBtn" class="btn-outline" type="button">Find Ticket</button>
       </div>
 
-      <!-- Your ticket.jpg with live passenger details -->
       <div id="ticketStage" class="ticket-stage">
         <div id="scanBeam" class="scan-beam hidden"></div>
         <img id="ticketImg" class="ticket-img" src="ticket.jpg" alt="VDAY1230 Ticket" />
@@ -341,10 +389,36 @@
 
   <!-- World Map -->
   <section id="world" class="world hidden">
-    <img id="mapBg" class="map-bg" src="map-vday.jpg" alt="VDAY1230 World Map" />
-    <div class="day-tint"></div>
+    <div id="mapStage" class="map-stage">
+      <div id="mapCamera" class="map-camera">
+        <img id="mapBg" class="map-bg" src="map-vday.jpg" alt="VDAY1230 World Map" />
+        <div class="day-tint"></div>
+        <div id="pinsLayer"></div>
+        <div id="brownPlane" class="brown-plane">
+          <svg viewBox="0 0 400 160" width="100%">
+            <path d="M58 84 L16 28 L76 32 L114 84 Z" fill="#6b3f22" />
+            <path d="M40 82 Q132 62 272 66 Q362 69 392 88 Q358 112 266 110 L62 106 Z" fill="#8b5431" />
+            <path d="M84 96 Q245 99 368 92" stroke="#f5e6cf" stroke-width="5" fill="none" stroke-linecap="round" />
+            <circle cx="176" cy="84" r="5" fill="#fff4e0" />
+            <circle cx="204" cy="84" r="5" fill="#fff4e0" />
+            <circle cx="232" cy="84" r="5" fill="#fff4e0" />
+            <circle cx="260" cy="84" r="5" fill="#fff4e0" />
+            <path d="M168 98 L118 142 L186 142 L248 103 Z" fill="#a46740" />
+          </svg>
+        </div>
+      </div>
+    </div>
 
-    <!-- Passenger Welcome Banner -->
+    <!-- Mobile Vertical Dock -->
+    <div id="mobileDock" class="mobile-dock">
+      <div class="mobile-dock-head">
+        <span id="mobileDockTitle" class="mobile-dock-title">Station 1 • 1995 – 2000</span>
+        <span id="mobileDockCount" class="mobile-dock-count">7 memories</span>
+      </div>
+      <div id="mobileStrip" class="mobile-strip"></div>
+    </div>
+
+    <!-- Welcome Banner -->
     <div id="welcomeBanner" class="welcome-banner">
       <div>
         <div class="welcome-kicker">BOARDING CONFIRMED • VDAY1230</div>
@@ -358,22 +432,6 @@
       <button id="backGateBtn" class="btn-hud" type="button">← Gate</button>
       <div id="hudPill" class="pill">DAYLIGHT • STOP 1 / 7</div>
       <button id="autoBtn" class="btn-brown" type="button">Pause Auto</button>
-    </div>
-
-    <div id="pinsLayer"></div>
-
-    <!-- Brown Aircraft -->
-    <div id="brownPlane" class="brown-plane">
-      <svg viewBox="0 0 400 160" width="100%">
-        <path d="M58 84 L16 28 L76 32 L114 84 Z" fill="#6b3f22" />
-        <path d="M40 82 Q132 62 272 66 Q362 69 392 88 Q358 112 266 110 L62 106 Z" fill="#8b5431" />
-        <path d="M84 96 Q245 99 368 92" stroke="#f5e6cf" stroke-width="5" fill="none" stroke-linecap="round" />
-        <circle cx="176" cy="84" r="5" fill="#fff4e0" />
-        <circle cx="204" cy="84" r="5" fill="#fff4e0" />
-        <circle cx="232" cy="84" r="5" fill="#fff4e0" />
-        <circle cx="260" cy="84" r="5" fill="#fff4e0" />
-        <path d="M168 98 L118 142 L186 142 L248 103 Z" fill="#a46740" />
-      </svg>
     </div>
 
     <div id="yearTag" class="year-tag">1995 – 2000</div>
@@ -395,7 +453,7 @@
           <p id="focusDesc">Memory details will appear here.</p>
         </div>
         <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px;">
-          <button id="backArcBtn" class="btn-brown" type="button">← Back to Arc</button>
+          <button id="backArcBtn" class="btn-brown" type="button">← Back</button>
           <button id="focusNextBtn" class="btn-tan" type="button">Next Stop →</button>
         </div>
       </div>
@@ -477,6 +535,9 @@
     const brownPlane = document.getElementById('brownPlane');
     const yearTag = document.getElementById('yearTag');
     const arcLayer = document.getElementById('arcLayer');
+    const mobileDockTitle = document.getElementById('mobileDockTitle');
+    const mobileDockCount = document.getElementById('mobileDockCount');
+    const mobileStrip = document.getElementById('mobileStrip');
     const focusView = document.getElementById('focusView');
     const soundBar = document.getElementById('soundBar');
     const audioStatus = document.getElementById('audioStatus');
@@ -543,7 +604,6 @@
       overlayName.textContent = traveler.name ? traveler.name.toUpperCase() : 'PASSENGER';
       overlaySeat.textContent = traveler.seat || '---';
       document.getElementById('ticketSummary').textContent = `Cabin: ${traveler.cabin || '---'} • Seat: ${traveler.seat || '---'}`;
-
       const badge = document.getElementById('ticketOverlayCabin');
       if (scanned) {
         badge.textContent = `SCANNED ✓ • ${traveler.cabin || 'BOARDING'}`;
@@ -561,12 +621,7 @@
       const msg = document.getElementById('gateMsg');
       ticketScanned = false;
       updateTicketOverlay(false);
-
-      if (!query) {
-        msg.textContent = 'Please enter your name or email first.';
-        return false;
-      }
-
+      if (!query) { msg.textContent = 'Please enter your name or email first.'; return false; }
       msg.textContent = 'Checking Google Sheet...';
       try {
         const r = await fetch(`${API_URL}?name=${encodeURIComponent(query)}`);
@@ -584,26 +639,21 @@
           return true;
         }
       } catch (_) {}
-
       msg.textContent = 'No matching ticket found in the Google Sheet.';
       return false;
     }
 
     document.getElementById('lookupBtn').onclick = lookupPassengerInSheet;
-
     document.getElementById('scanBtn').onclick = async () => {
       const query = document.getElementById('pName').value.trim();
       const msg = document.getElementById('gateMsg');
       const beam = document.getElementById('scanBeam');
-
       if (!traveler.name || (query && traveler.name.toLowerCase() !== query.toLowerCase() && traveler.email.toLowerCase() !== query.toLowerCase())) {
         const ok = await lookupPassengerInSheet();
         if (!ok) return;
       }
-
       beam.classList.remove('hidden');
       msg.textContent = 'Scanning your ticket...';
-
       setTimeout(() => {
         beam.classList.add('hidden');
         ticketScanned = true;
@@ -616,18 +666,15 @@
       if (!traveler.name) return;
       const msg = document.getElementById('gateMsg');
       const canvas = document.createElement('canvas');
-      canvas.width = 1280;
-      canvas.height = 560;
+      canvas.width = 1280; canvas.height = 560;
       const ctx = canvas.getContext('2d');
-
       const drawOverlays = () => {
         const nameText = traveler.name.toUpperCase();
         ctx.font = '900 22px system-ui, sans-serif';
         const nameX = 1280 * (POS.name.x / 100);
         const nameY = 560 * (POS.name.y / 100);
-        const nameW = ctx.measureText(nameText).width + 16;
         ctx.fillStyle = 'rgba(255, 250, 242, 0.94)';
-        ctx.fillRect(nameX - 4, nameY - 18, nameW, 28);
+        ctx.fillRect(nameX - 4, nameY - 18, ctx.measureText(nameText).width + 16, 28);
         ctx.fillStyle = '#2c1a10';
         ctx.fillText(nameText, nameX + 4, nameY + 4);
 
@@ -635,36 +682,19 @@
         ctx.font = '900 20px monospace';
         const seatX = 1280 * (POS.seat.x / 100);
         const seatY = 560 * (POS.seat.y / 100);
-        const seatW = ctx.measureText(seatText).width + 16;
         ctx.fillStyle = 'rgba(255, 250, 242, 0.94)';
-        ctx.fillRect(seatX - 4, seatY - 16, seatW, 25);
+        ctx.fillRect(seatX - 4, seatY - 16, ctx.measureText(seatText).width + 16, 25);
         ctx.fillStyle = '#2c1a10';
         ctx.fillText(seatText, seatX + 4, seatY + 3);
 
-        const pillText = ticketScanned ? `SCANNED ✓ • ${traveler.cabin}` : traveler.cabin;
-        ctx.font = '900 18px monospace';
-        const pillW = ctx.measureText(pillText).width + 28;
-        ctx.fillStyle = ticketScanned ? '#1f7a4c' : '#7b4b2a';
-        ctx.fillRect(1280 - pillW - 32, 22, pillW, 36);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(pillText, 1280 - pillW - 18, 46);
-
         const a = document.createElement('a');
-        const safeName = traveler.name.replace(/[^a-zA-Z0-9_-]/g, '_');
-        a.download = `VDAY1230-ticket-${safeName}.png`;
+        a.download = `VDAY1230-ticket-${traveler.name.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
         a.href = canvas.toDataURL('image/png');
         a.click();
-        msg.textContent = `Saved VDAY1230-ticket-${safeName}.png ✓`;
+        msg.textContent = 'Ticket PNG saved ✓';
       };
-
       const baseImg = new Image();
-      baseImg.onload = () => {
-        ctx.drawImage(baseImg, 0, 0, canvas.width, canvas.height);
-        drawOverlays();
-      };
-      baseImg.onerror = () => {
-        msg.textContent = 'Tip: open with Live Server to export the base image, or use your browser screenshot.';
-      };
+      baseImg.onload = () => { ctx.drawImage(baseImg, 0, 0, 1280, 560); drawOverlays(); };
       baseImg.src = ticketImg.currentSrc || ticketImg.src;
     };
 
@@ -682,17 +712,14 @@
       container.appendChild(img);
     }
 
-    function clearTimers() {
-      timers.forEach(t => clearTimeout(t));
-      timers = [];
-    }
+    function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; }
 
     function showWelcomeBanner() {
       clearTimeout(welcomeTimer);
       welcomeTitle.textContent = `Welcome aboard, ${traveler.name || 'Guest'}!`;
       welcomeSub.textContent = `Cabin: ${traveler.cabin} • Seat: ${traveler.seat} • Flight ${traveler.flight}`;
       welcomeBanner.classList.add('show');
-      welcomeTimer = setTimeout(() => welcomeBanner.classList.remove('show'), 5500);
+      welcomeTimer = setTimeout(() => welcomeBanner.classList.remove('show'), 5000);
     }
 
     function buildPins() {
@@ -709,40 +736,29 @@
       });
     }
 
-    function getArcCoords(cx, cy, count) {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const isMobile = vw <= 768;
-
-      if (isMobile) {
-        // On mobile: spread cards cleanly in a neat arc/grid centered in the lower/middle area
-        const padX = 48;
-        const maxPerRow = Math.min(count, 4);
-        const rows = Math.ceil(count / maxPerRow);
-        const usableW = vw - padX * 2;
-        const cardGapX = maxPerRow > 1 ? usableW / (maxPerRow - 1) : 0;
-        const baseY = cy < vh * 0.45 ? vh * 0.60 : vh * 0.34;
-        const rowGap = 76;
-
-        return Array.from({ length: count }, (_, i) => {
-          const rIdx = Math.floor(i / maxPerRow);
-          const cIdx = i % maxPerRow;
-          const itemsInThisRow = rIdx === rows - 1 ? count - rIdx * maxPerRow : maxPerRow;
-          const startX = itemsInThisRow === 1 ? vw / 2 : (vw - (itemsInThisRow - 1) * cardGapX) / 2;
-          return {
-            x: startX + cIdx * cardGapX,
-            y: Math.max(125, Math.min(vh - 110, baseY + (rIdx - (rows - 1) / 2) * rowGap))
-          };
-        });
+    function updateMobileCamera(stop) {
+      if (window.innerWidth > 768) {
+        world.style.setProperty('--pan-x', '0%');
+        world.style.setProperty('--pan-y', '0%');
+        world.style.setProperty('--zoom', '1');
+        return;
       }
+      // Shift map gently toward active station & slightly downward so the plane stays centered
+      const zoom = 1.25;
+      const panX = (50 - stop.x) * 0.45;
+      const panY = (50 - stop.y) * 0.45 + 5;
+      world.style.setProperty('--pan-x', `${panX}%`);
+      world.style.setProperty('--pan-y', `${panY}%`);
+      world.style.setProperty('--zoom', String(zoom));
+    }
 
+    function getArcCoords(cx, cy, count) {
+      const vw = window.innerWidth, vh = window.innerHeight;
       const spreadBonus = Math.max(0, count - 5) * 20;
       const r = Math.min(315, Math.max(175, vw * 0.18 + spreadBonus));
-
       let startDeg = -176, endDeg = -4;
       if (cy < vh * 0.44) { startDeg = 16; endDeg = 164; }
       else if (cx > vw * 0.75) { startDeg = -230; endDeg = -90; }
-
       return Array.from({ length: count }, (_, i) => {
         const t = count === 1 ? 0.5 : i / (count - 1);
         const rad = ((startDeg + (endDeg - startDeg) * t) * Math.PI) / 180;
@@ -754,22 +770,16 @@
     }
 
     async function playFocusVideo(videoEl) {
-      videoEl.volume = 1;
-      videoEl.muted = false;
+      videoEl.volume = 1; videoEl.muted = false;
       try {
         await videoEl.play();
-        audioStatus.textContent = '🔊 Audio playing';
-        unmuteBtn.textContent = 'Mute 🔇';
+        audioStatus.textContent = '🔊 Audio playing'; unmuteBtn.textContent = 'Mute 🔇';
       } catch (_) {
-        videoEl.muted = true;
-        await videoEl.play().catch(() => {});
-        audioStatus.textContent = '🔇 Browser muted autoplay — click Enable Sound';
-        unmuteBtn.textContent = 'Enable Sound 🔊';
+        videoEl.muted = true; await videoEl.play().catch(() => {});
+        audioStatus.textContent = '🔇 Click Enable Sound'; unmuteBtn.textContent = 'Enable Sound 🔊';
       }
       unmuteBtn.onclick = () => {
-        videoEl.muted = !videoEl.muted;
-        videoEl.volume = 1;
-        videoEl.play().catch(() => {});
+        videoEl.muted = !videoEl.muted; videoEl.volume = 1; videoEl.play().catch(() => {});
         audioStatus.textContent = videoEl.muted ? '🔇 Muted' : '🔊 Audio playing';
         unmuteBtn.textContent = videoEl.muted ? 'Enable Sound 🔊' : 'Mute 🔇';
       };
@@ -779,66 +789,66 @@
       clearTimers();
       arcLayer.innerHTML = '';
       yearTag.classList.remove('show');
-
       const focusPhoto = document.getElementById('focusPhoto');
       if (info.type === 'video') {
         soundBar.classList.remove('hidden');
         focusPhoto.innerHTML = `<video id="focusVid" src="${info.src}" playsinline controls></video>`;
-        const vid = document.getElementById('focusVid');
-        playFocusVideo(vid);
+        playFocusVideo(document.getElementById('focusVid'));
       } else {
         soundBar.classList.add('hidden');
-        attachSmartImage(
-          focusPhoto,
-          info.candidates,
-          info.title,
-          `<div style="font-size:38px;">📷</div><strong>${info.label}</strong>`
-        );
+        attachSmartImage(focusPhoto, info.candidates, info.title, `<div style="font-size:38px;">📷</div><strong>${info.label}</strong>`);
       }
-
       document.getElementById('focusTitle').textContent = info.title;
       document.getElementById('focusDesc').textContent = info.desc;
       focusView.classList.remove('hidden');
     }
 
+    function renderMobileDock(stop) {
+      mobileDockTitle.textContent = `${stop.place} • ${stop.year}`;
+      mobileDockCount.textContent = `${stop.photos.length} ${stop.photos.length === 1 ? 'video' : 'memories'}`;
+      mobileStrip.innerHTML = '';
+      stop.photos.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = `m-card${p.type === 'video' ? ' video-card' : ''}`;
+        const yr = document.createElement('div');
+        yr.className = 'arc-yr';
+        yr.textContent = p.label;
+        const thumb = document.createElement('div');
+        thumb.className = 'arc-thumb';
+        if (p.type === 'video') thumb.innerHTML = `<video src="${p.src}" muted playsinline></video>`;
+        else attachSmartImage(thumb, p.candidates, p.label, '<span>📷</span>');
+        card.appendChild(yr); card.appendChild(thumb);
+        card.onclick = () => openSingleItem(p);
+        mobileStrip.appendChild(card);
+      });
+    }
+
     function renderArc(stop) {
+      renderMobileDock(stop);
+      if (window.innerWidth <= 768) return;
+
       arcLayer.innerHTML = '';
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const cx = (stop.x / 100) * vw;
-      const cy = (stop.y / 100) * vh;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const cx = (stop.x / 100) * vw, cy = (stop.y / 100) * vh;
 
       yearTag.textContent = stop.year;
       yearTag.style.left = `${Math.max(70, Math.min(vw - 70, cx))}px`;
-      yearTag.style.top = `${Math.max(115, cy - (vw <= 768 ? 34 : 44))}px`;
+      yearTag.style.top = `${Math.max(115, cy - 44)}px`;
       yearTag.classList.add('show');
 
       const coords = getArcCoords(cx, cy, stop.photos.length);
       stop.photos.forEach((p, i) => {
         const card = document.createElement('div');
         card.className = `arc-card${p.type === 'video' ? ' video-card' : ''}`;
-        card.style.left = `${coords[i].x}px`;
-        card.style.top = `${coords[i].y}px`;
-
-        const yr = document.createElement('div');
-        yr.className = 'arc-yr';
-        yr.textContent = p.label;
-
-        const thumb = document.createElement('div');
-        thumb.className = 'arc-thumb';
-        if (p.type === 'video') {
-          thumb.innerHTML = `<video src="${p.src}" muted playsinline></video>`;
-        } else {
-          attachSmartImage(thumb, p.candidates, p.label, '<span>📷</span>');
-        }
-
-        card.appendChild(yr);
-        card.appendChild(thumb);
+        card.style.left = `${coords[i].x}px`; card.style.top = `${coords[i].y}px`;
+        const yr = document.createElement('div'); yr.className = 'arc-yr'; yr.textContent = p.label;
+        const thumb = document.createElement('div'); thumb.className = 'arc-thumb';
+        if (p.type === 'video') thumb.innerHTML = `<video src="${p.src}" muted playsinline></video>`;
+        else attachSmartImage(thumb, p.candidates, p.label, '<span>📷</span>');
+        card.appendChild(yr); card.appendChild(thumb);
         card.onclick = () => openSingleItem(p);
         arcLayer.appendChild(card);
-
-        const t = setTimeout(() => card.classList.add('show'), 80 + i * 90);
-        timers.push(t);
+        timers.push(setTimeout(() => card.classList.add('show'), 80 + i * 90));
       });
     }
 
@@ -852,9 +862,7 @@
       const stop = STOPS[idx];
 
       document.getElementById('hudPill').textContent = `DAYLIGHT • STOP ${idx + 1} / ${STOPS.length} • ${stop.place}`;
-
-      const pins = pinsLayer.querySelectorAll('.stop-pin');
-      pins.forEach((pin, i) => {
+      pinsLayer.querySelectorAll('.stop-pin').forEach((pin, i) => {
         pin.classList.toggle('active', i === idx);
         pin.classList.toggle('visited', i < idx);
       });
@@ -864,6 +872,7 @@
 
       brownPlane.style.left = `${stop.x}%`;
       brownPlane.style.top = `${stop.y}%`;
+      updateMobileCamera(stop);
 
       timers.push(setTimeout(() => {
         renderArc(stop);
@@ -908,6 +917,13 @@
       world.classList.add('hidden');
       gateView.classList.remove('hidden');
     };
+
+    window.addEventListener('resize', () => {
+      if (!world.classList.contains('hidden')) {
+        updateMobileCamera(STOPS[idx]);
+        renderArc(STOPS[idx]);
+      }
+    });
   </script>
 </body>
 </html>
