@@ -15,7 +15,7 @@
     }
     .hidden { display: none !important; }
 
-    /* Rotate prompt overlay (portrait mobile only) */
+    /* Rotate prompt overlay with animated phone & ring */
     .rotate-guard {
       position: fixed; inset: 0; z-index: 200;
       display: none;
@@ -25,6 +25,9 @@
       background:
         radial-gradient(circle at 50% 25%, rgba(255, 247, 234, 0.96), rgba(234, 214, 185, 0.98));
     }
+    body.show-rotate-guard:not(.rotate-dismissed) .rotate-guard {
+      display: flex;
+    }
     .rotate-card {
       width: min(380px, 92vw);
       background: #fffaf2;
@@ -33,26 +36,40 @@
       padding: 26px 20px;
       box-shadow: 0 24px 60px rgba(48, 28, 16, 0.32);
     }
-    .phone-icon {
-      width: 64px; height: 104px;
-      margin: 0 auto 16px;
-      border: 4px solid #7b4b2a;
-      border-radius: 14px;
-      background: #f6ead7;
+    .rotate-stage {
       position: relative;
-      display: flex; align-items: center; justify-content: center;
-      font-family: monospace; font-weight: 900; color: #5b361e; font-size: 12px;
-      animation: phoneRotate 2.1s ease-in-out infinite;
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .phone-icon::after {
-      content: "";
-      position: absolute; bottom: 7px; width: 18px; height: 3px;
-      border-radius: 999px; background: #9b6b43;
+    .rotate-arrow-ring {
+      position: absolute;
+      inset: 4px;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      color: #9b6b43;
+      animation: ringPulse 2.1s ease-in-out infinite;
     }
-    @keyframes phoneRotate {
-      0%, 18%  { transform: rotate(0deg); }
-      55%, 82% { transform: rotate(90deg); }
+    .rotate-phone-svg {
+      width: 74px;
+      height: 74px;
+      color: #7b4b2a;
+      transform-origin: center;
+      animation: phoneTilt90 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      filter: drop-shadow(0 8px 14px rgba(54, 34, 21, 0.22));
+    }
+    @keyframes phoneTilt90 {
+      0%, 16%  { transform: rotate(0deg); }
+      52%, 82% { transform: rotate(90deg); }
       100%     { transform: rotate(0deg); }
+    }
+    @keyframes ringPulse {
+      0%, 16%  { transform: rotate(0deg) scale(0.96); opacity: 0.65; }
+      52%, 82% { transform: rotate(90deg) scale(1.04); opacity: 1; }
+      100%     { transform: rotate(0deg) scale(0.96); opacity: 0.65; }
     }
     .rotate-kicker {
       font-family: monospace; font-size: 11px; font-weight: 900;
@@ -61,12 +78,6 @@
     .rotate-title { margin: 6px 0 8px; font-size: 21px; font-weight: 900; color: #362012; }
     .rotate-sub { margin: 0 0 18px; font-size: 13.5px; color: #6e4a32; line-height: 1.6; }
     .rotate-actions { display: flex; flex-direction: column; gap: 8px; }
-
-    @media (max-width: 900px) and (orientation: portrait) {
-      body:not(.rotate-dismissed) .rotate-guard {
-        display: flex;
-      }
-    }
 
     /* Vintage paper & brown gate theme */
     .gate-wrap {
@@ -263,7 +274,7 @@
     .arc-thumb img, .arc-thumb video { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; display: block; }
 
     /* Portrait mobile horizontal strip so cards never overlap */
-    @media (max-width: 900px) and (orientation: portrait) {
+    @media (max-width: 1024px) and (orientation: portrait) {
       #arcLayer {
         position: fixed;
         left: 10px;
@@ -332,14 +343,25 @@
   </style>
 </head>
 <body>
-  <!-- Rotate Prompt Overlay (Mobile Portrait) -->
+  <!-- Rotate Prompt Overlay with animated phone & ring -->
   <div id="rotateGuard" class="rotate-guard" aria-live="polite">
     <div class="rotate-card">
-      <div class="phone-icon">90°</div>
-      <div class="rotate-kicker">Landscape Recommended</div>
+      <div class="rotate-stage" aria-hidden="true">
+        <svg class="rotate-arrow-ring" viewBox="0 0 120 120" fill="none">
+          <path d="M98 60A38 38 0 1 1 82 29" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 7" />
+          <path d="M74 21L87 30L73 39" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="rotate-phone-svg" viewBox="0 0 64 64" fill="none">
+          <rect x="18" y="7" width="28" height="50" rx="6" fill="#fffaf2" stroke="currentColor" stroke-width="3.5" />
+          <rect x="23" y="14" width="18" height="33" rx="2.5" fill="#ead6b9" />
+          <circle cx="32" cy="52" r="2.2" fill="currentColor" />
+          <path d="M27 10.5h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="rotate-kicker">Rotate Your Phone</div>
       <h3 class="rotate-title">لف الموبايل بالعرض ✈️</h3>
       <p class="rotate-sub">
-        التذكرة والخريطة متصممين للعرض الأفقي عشان التفاصيل والكروت تبان بوضوح من غير تكدس.
+        اعمل روتيت للشاشة للوضع الأفقي عشان التذكرة والخريطة وكروت المحطات يظهروا كاملين من غير تكدس.
       </p>
       <div class="rotate-actions">
         <button id="tryFullscreenRotateBtn" class="btn-brown" type="button">Rotate &amp; Expand</button>
@@ -543,6 +565,16 @@
 
     mapBg.src = MAP_IMAGE;
 
+    function syncRotateGuard() {
+      const isPortraitMobile =
+        window.innerWidth <= 1024 && window.innerHeight > window.innerWidth;
+      document.body.classList.toggle('show-rotate-guard', isPortraitMobile);
+      if (!isPortraitMobile) {
+        document.body.classList.remove('rotate-dismissed');
+      }
+    }
+    syncRotateGuard();
+
     document.getElementById('dismissRotateBtn').onclick = () => {
       document.body.classList.add('rotate-dismissed');
     };
@@ -558,13 +590,19 @@
         document.body.classList.add('rotate-dismissed');
       }
     };
-    window.addEventListener('orientationchange', () => {
-      if (window.matchMedia('(orientation: landscape)').matches) {
-        document.body.classList.remove('rotate-dismissed');
-      }
+    window.addEventListener('resize', () => {
+      syncRotateGuard();
       if (!world.classList.contains('hidden')) {
         renderArc(STOPS[idx]);
       }
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        syncRotateGuard();
+        if (!world.classList.contains('hidden')) {
+          renderArc(STOPS[idx]);
+        }
+      }, 150);
     });
 
     function applyPositions() {
@@ -813,7 +851,7 @@
     function renderArc(stop) {
       arcLayer.innerHTML = '';
       const vw = window.innerWidth, vh = window.innerHeight;
-      const isPortraitMobile = vw <= 900 && window.matchMedia('(orientation: portrait)').matches;
+      const isPortraitMobile = vw <= 1024 && window.matchMedia('(orientation: portrait)').matches;
       const cx = (stop.x / 100) * vw, cy = (stop.y / 100) * vh;
 
       yearTag.textContent = stop.year;
