@@ -338,8 +338,12 @@
     }
     .sound-bar { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .focus-meta { margin-top: 12px; text-align: left; background: #f6ead7; border-radius: 14px; padding: 12px 14px; }
-    .focus-meta strong { display: block; font-size: 16px; color: #3d2414; margin-bottom: 4px; }
-    .focus-meta p { margin: 0; font-size: 13px; color: #6e4a32; line-height: 1.6; }
+    .focus-meta strong { display: block; font-size: 16px; color: #3d2414; margin-bottom: 6px; }
+    .focus-meta p { margin: 0; font-size: 13px; color: #6e4a32; line-height: 1.65; white-space: pre-line; }
+    .focus-link {
+      display: inline-block; margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+      background: #1db954; color: #ffffff; font-size: 12.5px; font-weight: 800; text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -473,6 +477,7 @@
         <div class="focus-meta">
           <strong id="focusTitle">Memory Title</strong>
           <p id="focusDesc">Memory details will appear here.</p>
+          <a id="focusLink" class="focus-link hidden" target="_blank" rel="noopener noreferrer">Open on Spotify 🎵</a>
         </div>
         <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px;">
           <button id="backArcBtn" class="btn-brown" type="button">← Back</button>
@@ -492,32 +497,44 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbz3JWqb6EqlIogQelcKUvU2LTNYWJkr0xeleSNAvPP1aUcJlihOqR5xW-gN--EvjtIWHQ/exec';
     const MAP_IMAGE = 'map-vday.jpg';
     const FINAL_VIDEO = 'photos/s7-video.mp4';
+    const SPOTIFY_ALBUM_URL = 'https://open.spotify.com/album/14q6R8M7lDDjWuLjGNKQDj?si=BudqnZ3BS9eeIWzIP5k_pw&utm_source=copy-link';
 
     const POS = {
       name: { x: 19.5, y: 40.5 },
       seat: { x: 48.8, y: 71.8 }
     };
 
-    function makeStationPhotos(stationNum, count, yearRange) {
+    const STATION_TEXTS = {
+      1: `On a cold Saturday night, December 30, 1995, a little winter bear came into this world, bringing warmth and love in ways he would never know.\n\nAnd year by year, he grew, blossomed, and continued to rise and shine, with every new chapter of his life.`,
+      2: `As our little winter bear grew, so did the world within him.\n\nWith every passing year, new memories bloomed, and somewhere deep within his soul, a little snow flower began to take shape.\n\nStill small, still growing, but carrying a beauty that the years would slowly unfold.`,
+      3: `As another petal of the snow flower bloomed within his soul, new dreams began to find their way into his heart, filling it with passion and giving him the courage to take the first steps towards writing his own story.`,
+      4: `With another word written in his story, another petal of the snow flower unfolded, spreading the passion within his soul.\nHe stepped further along his path, and finally appeared to the whole world, spreading the warmth of his soul all around, making everything a little brighter with his laughter, and bringing happiness into our souls.`,
+      5: `As time passed, another petal of the snow flower blossomed within his soul.\nHis light reached farther than ever, touching hearts across the world, while his laughter and warmth made even the coldest days feel a little brighter.\nAnd just like that, his little world began to grow beyond what he had ever imagined.`,
+      6: `With time, the little winter bear had grown into someone the world could no longer look away from.\nSo many dreams had come true, so many memories had been made, and his name had found a place in hearts all around the world.\nBut life had more in store for him. Between the brightest moments and the quieter days away from the stage, he embraced every new experience, carrying a little piece of each one with him.\nAnd through it all, his story kept unfolding.`
+    };
+
+    function makeStationPhotos(stationNum, count, yearRange, linkUrl = '') {
+      const descText = STATION_TEXTS[stationNum] || 'Captured memory along the VDAY1230 route.';
       return Array.from({ length: count }, (_, i) => {
         const base = `photos/s${stationNum}-${i + 1}`;
         return {
           type: 'image',
           candidates: [`${base}.jpg.jpeg`, `${base}.jpeg`, `${base}.jpg`, `${base}.png`],
           label: `${yearRange} #${i + 1}`,
-          title: `Memory #${i + 1} (${yearRange})`,
-          desc: 'Captured memory along the VDAY1230 route.'
+          title: `Station ${stationNum} • Memory #${i + 1} (${yearRange})`,
+          desc: descText,
+          link: linkUrl
         };
       });
     }
 
     const STOPS = [
-      { x: 26, y: 37, year: '1995 – 2000', place: 'Station 1', photos: makeStationPhotos(1, 7, '1995–2000') },
+      { x: 26, y: 37, year: '1995 – 2000', place: 'Station 1', photos: makeStationPhotos(1, 7, '1995–2000', SPOTIFY_ALBUM_URL) },
       { x: 37, y: 54, year: '2000 – 2005', place: 'Station 2', photos: makeStationPhotos(2, 8, '2000–2005') },
       { x: 50, y: 40, year: '2005 – 2010', place: 'Station 3', photos: makeStationPhotos(3, 6, '2005–2010') },
       { x: 58, y: 58, year: '2010 – 2015', place: 'Station 4', photos: makeStationPhotos(4, 10, '2010–2015') },
       { x: 73, y: 39, year: '2015 – 2020', place: 'Station 5', photos: makeStationPhotos(5, 5, '2015–2020') },
-      { x: 70, y: 78, year: '2020 – 2025', place: 'Station 6', photos: makeStationPhotos(6, 5, '2020–2025') },
+      { x: 70, y: 78, year: '2020 – 2025', place: 'Station 6', photos: makeStationPhotos(6, 10, '2020–2025') },
       {
         x: 83, y: 74, year: 'Final Video 🎬', place: 'Station 7',
         photos: [{
@@ -558,6 +575,7 @@
     const yearTag = document.getElementById('yearTag');
     const arcLayer = document.getElementById('arcLayer');
     const focusView = document.getElementById('focusView');
+    const focusLink = document.getElementById('focusLink');
     const soundBar = document.getElementById('soundBar');
     const audioStatus = document.getElementById('audioStatus');
     const unmuteBtn = document.getElementById('unmuteBtn');
@@ -845,6 +863,15 @@
       }
       document.getElementById('focusTitle').textContent = info.title;
       document.getElementById('focusDesc').textContent = info.desc;
+
+      if (info.link) {
+        focusLink.href = info.link;
+        focusLink.classList.remove('hidden');
+      } else {
+        focusLink.classList.add('hidden');
+        focusLink.removeAttribute('href');
+      }
+
       focusView.classList.remove('hidden');
     }
 
