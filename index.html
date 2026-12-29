@@ -340,8 +340,11 @@
     .focus-meta { margin-top: 12px; text-align: left; background: #f6ead7; border-radius: 14px; padding: 12px 14px; }
     .focus-meta strong { display: block; font-size: 16px; color: #3d2414; margin-bottom: 6px; }
     .focus-meta p { margin: 0; font-size: 13px; color: #6e4a32; line-height: 1.65; white-space: pre-line; }
+    .focus-links {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
     .focus-link {
-      display: inline-block; margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+      display: inline-block; padding: 8px 12px; border-radius: 10px;
       background: #1db954; color: #ffffff; font-size: 12.5px; font-weight: 800; text-decoration: none;
     }
   </style>
@@ -477,7 +480,7 @@
         <div class="focus-meta">
           <strong id="focusTitle">Memory Title</strong>
           <p id="focusDesc">Memory details will appear here.</p>
-          <a id="focusLink" class="focus-link hidden" target="_blank" rel="noopener noreferrer">Open on Spotify 🎵</a>
+          <div id="focusLinks" class="focus-links hidden"></div>
         </div>
         <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px;">
           <button id="backArcBtn" class="btn-brown" type="button">← Back</button>
@@ -497,7 +500,19 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbz3JWqb6EqlIogQelcKUvU2LTNYWJkr0xeleSNAvPP1aUcJlihOqR5xW-gN--EvjtIWHQ/exec';
     const MAP_IMAGE = 'map-vday.jpg';
     const FINAL_VIDEO = 'photos/s7-video.mp4';
-    const SPOTIFY_ALBUM_URL = 'https://open.spotify.com/album/14q6R8M7lDDjWuLjGNKQDj?si=BudqnZ3BS9eeIWzIP5k_pw&utm_source=copy-link';
+
+    const SPOTIFY_LINKS = {
+      station1: ['https://open.spotify.com/album/14q6R8M7lDDjWuLjGNKQDj?si=BudqnZ3BS9eeIWzIP5k_pw&utm_source=copy-link'],
+      station5: [
+        'https://open.spotify.com/album/7ixOAT89NSsgUITYc5ByB5?si=vOB2wdeXRQOFCqi1_dUuZA&utm_source=copy-link',
+        'https://open.spotify.com/album/4sfwHIxFU5kcDqSdMENQsy?si=AxVgRLACQda-Nmtr0EpUDQ&utm_source=copy-link',
+        'https://open.spotify.com/album/4210mSQ3r10AsJMZEYAH5l?si=y0BHsscaQueibPmMRKEMNw&utm_source=copy-link',
+        'https://open.spotify.com/album/1q3j12Y1sp2eqqffSnyA93?si=j-Qs1rlDQCu2crdRYwLMcA&utm_source=copy-link',
+        'https://open.spotify.com/album/14q6R8M7lDDjWuLjGNKQDj?si=uzsjfsFnTRqq2uRz0BC3Zg&utm_source=copy-link'
+      ],
+      station6: ['https://open.spotify.com/album/7v4sqd0NZ9Fm8HnwCcCGIs?si=U21GGOQrRXypxS2s5jM_gw&utm_source=copy-link'],
+      station7: ['https://open.spotify.com/album/4w5Rzux7dz1GkLkNkMd7L3?si=uN3bN6zkTTSBd-NwHoPvLA&utm_source=copy-link']
+    };
 
     const POS = {
       name: { x: 19.5, y: 40.5 },
@@ -510,10 +525,11 @@
       3: `As another petal of the snow flower bloomed within his soul, new dreams began to find their way into his heart, filling it with passion and giving him the courage to take the first steps towards writing his own story.`,
       4: `With another word written in his story, another petal of the snow flower unfolded, spreading the passion within his soul.\nHe stepped further along his path, and finally appeared to the whole world, spreading the warmth of his soul all around, making everything a little brighter with his laughter, and bringing happiness into our souls.`,
       5: `As time passed, another petal of the snow flower blossomed within his soul.\nHis light reached farther than ever, touching hearts across the world, while his laughter and warmth made even the coldest days feel a little brighter.\nAnd just like that, his little world began to grow beyond what he had ever imagined.`,
-      6: `With time, the little winter bear had grown into someone the world could no longer look away from.\nSo many dreams had come true, so many memories had been made, and his name had found a place in hearts all around the world.\nBut life had more in store for him. Between the brightest moments and the quieter days away from the stage, he embraced every new experience, carrying a little piece of each one with him.\nAnd through it all, his story kept unfolding.`
+      6: `With time, the little winter bear had grown into someone the world could no longer look away from.\nSo many dreams had come true, so many memories had been made, and his name had found a place in hearts all around the world.\nBut life had more in store for him. Between the brightest moments and the quieter days away from the stage, he embraced every new experience, carrying a little piece of each one with him.\nAnd through it all, his story kept unfolding.`,
+      7: `And here we are, today, my lil winter bear birthday. The Best thing happens to me.\nMy dearest taehyung, my first love, my friend, partner, happiness, and my whole world. Happiest birthday to you, hope you ever in my life, wellbeing, happy, and still shining.  You are my precious angel ever I never had an idea I will have one day. I don’t even know how to put my feelings into words, it’s all overwhelming but all I know is iam fond of you with the deepest of my heart. I don’t even imagine how my life would looks like without you. And here iam can’t even express my feelings. My precious angle,May the snow flower inside your soul blossom forever filling you with happiness, passion, love and everything beautiful in this world.\nWith my love, always and forever`
     };
 
-    function makeStationPhotos(stationNum, count, yearRange, linkUrl = '') {
+    function makeStationPhotos(stationNum, count, yearRange, links = []) {
       const descText = STATION_TEXTS[stationNum] || 'Captured memory along the VDAY1230 route.';
       return Array.from({ length: count }, (_, i) => {
         const base = `photos/s${stationNum}-${i + 1}`;
@@ -523,18 +539,18 @@
           label: `${yearRange} #${i + 1}`,
           title: `Station ${stationNum} • Memory #${i + 1} (${yearRange})`,
           desc: descText,
-          link: linkUrl
+          links
         };
       });
     }
 
     const STOPS = [
-      { x: 26, y: 37, year: '1995 – 2000', place: 'Station 1', photos: makeStationPhotos(1, 7, '1995–2000', SPOTIFY_ALBUM_URL) },
+      { x: 26, y: 37, year: '1995 – 2000', place: 'Station 1', photos: makeStationPhotos(1, 7, '1995–2000', SPOTIFY_LINKS.station1) },
       { x: 37, y: 54, year: '2000 – 2005', place: 'Station 2', photos: makeStationPhotos(2, 8, '2000–2005') },
       { x: 50, y: 40, year: '2005 – 2010', place: 'Station 3', photos: makeStationPhotos(3, 6, '2005–2010') },
       { x: 58, y: 58, year: '2010 – 2015', place: 'Station 4', photos: makeStationPhotos(4, 10, '2010–2015') },
-      { x: 73, y: 39, year: '2015 – 2020', place: 'Station 5', photos: makeStationPhotos(5, 5, '2015–2020') },
-      { x: 70, y: 78, year: '2020 – 2025', place: 'Station 6', photos: makeStationPhotos(6, 10, '2020–2025') },
+      { x: 73, y: 39, year: '2015 – 2020', place: 'Station 5', photos: makeStationPhotos(5, 5, '2015–2020', SPOTIFY_LINKS.station5) },
+      { x: 70, y: 78, year: '2020 – 2025', place: 'Station 6', photos: makeStationPhotos(6, 10, '2020–2025', SPOTIFY_LINKS.station6) },
       {
         x: 83, y: 74, year: 'Final Video 🎬', place: 'Station 7',
         photos: [{
@@ -542,7 +558,8 @@
           src: FINAL_VIDEO,
           label: '🎬 Finale Video',
           title: 'Final Station Video — VDAY1230',
-          desc: 'Autoplaying finale reel with audio controls.'
+          desc: STATION_TEXTS[7],
+          links: SPOTIFY_LINKS.station7
         }]
       }
     ];
@@ -575,7 +592,7 @@
     const yearTag = document.getElementById('yearTag');
     const arcLayer = document.getElementById('arcLayer');
     const focusView = document.getElementById('focusView');
-    const focusLink = document.getElementById('focusLink');
+    const focusLinks = document.getElementById('focusLinks');
     const soundBar = document.getElementById('soundBar');
     const audioStatus = document.getElementById('audioStatus');
     const unmuteBtn = document.getElementById('unmuteBtn');
@@ -864,12 +881,21 @@
       document.getElementById('focusTitle').textContent = info.title;
       document.getElementById('focusDesc').textContent = info.desc;
 
-      if (info.link) {
-        focusLink.href = info.link;
-        focusLink.classList.remove('hidden');
+      focusLinks.innerHTML = '';
+      const links = Array.isArray(info.links) ? info.links : (info.link ? [info.link] : []);
+      if (links.length > 0) {
+        links.forEach((url, i) => {
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'focus-link';
+          a.textContent = links.length === 1 ? 'Open on Spotify 🎵' : `Spotify Album ${i + 1} 🎵`;
+          focusLinks.appendChild(a);
+        });
+        focusLinks.classList.remove('hidden');
       } else {
-        focusLink.classList.add('hidden');
-        focusLink.removeAttribute('href');
+        focusLinks.classList.add('hidden');
       }
 
       focusView.classList.remove('hidden');
